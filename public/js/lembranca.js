@@ -54,10 +54,10 @@ function mostrarPost(post){
             <div class="barra-social">
                 <div class="botoes-sociais">
                     <button class="${classeCurtir}" id="botao_curtir_${post.id}" onclick="curtir(${post.id})">
-                        <span class="icone-curtir">❤️</span> <span id="span_curtidas_${post.id}">${post.totalCurtidas}</span>
+                        <span class="icone-curtir"><img class="icone" src="img/icones/coracao.svg" alt="Curtir"></span> <span id="span_curtidas_${post.id}">${post.totalCurtidas}</span>
                     </button>
                     <button class="botao-comentarios">
-                        💬 <span id="span_comentarios_${post.id}">${post.totalComentarios}</span>
+                        <img class="icone" src="img/icones/comentario.svg" alt="Comentários"> <span id="span_comentarios_${post.id}">${post.totalComentarios}</span>
                     </button>
                 </div>
             </div>

@@ -77,55 +77,11 @@ create table capitulo_historia (
 );
 
 insert into usuario values
-(default, 'Giovana ♡', 'giovana@amor.com', '123456', null, null),
-(default, 'Seu Amor', 'amor@medisina.com', '123456', null, null);
-
-select usuario.id,
-       usuario.nome,
-       case
-           when usuario.fk_admin is null then 'Admin'
-           else 'Usuário'
-       end as perfil,
-       admin.nome as adminResponsavel
-from usuario
-left join usuario as admin
-on usuario.fk_admin = admin.id;
-
-insert into post values
-(default, 'Um pôr do sol ao lado da Giovana', 'O céu mudou de cor naquele fim de tarde e eu só conseguia pensar na sorte que tenho de dividir a vida com você. Cada segundo ao seu lado vira meu lugar favorito no mundo.', '2026-02-14', 'Fotografias', null, 2),
-(default, 'Nosso café, risadas e conversas sem hora para acabar', 'Não precisamos de roteiros mirabolantes. Uma mesa de canto, dois cafés quentinhos e o seu sorriso já transformam qualquer dia comum na minha memória preferida.', '2026-04-18', 'Momentos engraçados', null, 1),
-(default, 'Para você ler sempre que sentir saudade', 'Giovana, você é a minha Medi Sina: a dose diária de paz, alegria e carinho que deixa tudo mais leve. Que este cantinho guarde para sempre tudo o que construímos juntos.', '2026-06-12', 'Mensagens', null, 2),
-(default, 'O dia em que nossa história ganhou um novo capítulo', 'Uma data marcada no calendário e no coração. Desde o primeiro olhar até cada plano de futuro, tudo faz mais sentido porque é com você.', '2026-08-25', 'Datas especiais', null, 2);
-
-insert into curtida values
-(1, 1),
-(2, 1),
-(1, 2),
-(2, 3),
-(1, 3),
-(1, 4);
-
-insert into comentario values
-(default, 'Esse dia foi mágico! Quero repetir mil vezes com você ♡', default, 1, 1),
-(default, 'A melhor companhia do universo inteiro! Te amo, Gi!', default, 2, 2),
-(default, 'Você sempre sabe como fazer meu coração sorrir. Minha melhor escolha!', default, 1, 3);
+(default, 'Giovana', 'giovana@amor.com', '123456', null, null),
+(default, 'Vitor', 'vitorhiro.tsu@gmail.com', 'Vitor0412!', null, null);
 
 insert into config_casal values
-(1, 'Quem é a Giovana pelos meus olhos ♡', 'Falar sobre a Giovana é falar sobre a pessoa que trouxe mais cor, calma e sentido para os meus dias. Ela tem aquele jeito único de transformar momentos simples em memórias inesquecíveis, sempre com um olhar doce, uma risada que contagia qualquer ambiente e um coração que não cabe no peito.
-Admiro a força, a dedicação e a sensibilidade com que ela encara a vida. Estar ao lado dela me faz querer evoluir todos os dias, porque a Giovana inspira amor, parceria de verdade e a certeza de que encontrei a pessoa certa para dividir todos os sonhos.', 'Com todo o meu amor e admiração, sempre seu ♡', null, null);
-
-insert into sonho_casal values
-(default, 'Fazer uma viagem inesquecível só nós dois', 1, 2),
-(default, 'Assistir ao pôr do sol em um lugar especial', 1, 1),
-(default, 'Comemorar muitas datas especiais lado a lado', 1, 2),
-(default, 'Conhecer um destino dos nossos sonhos juntos', 0, 1),
-(default, 'Cozinhar um jantar romântico completo a dois', 0, 2),
-(default, 'Construir um álbum cheio de memórias para o futuro', 0, 1);
-
-insert into lugar_casal values
-(default, 'Campos do Jordão', '✈️ Viagem', 'Curtir o friozinho juntos, tomar chocolate quente e passear de mãos dadas.', 0, 2),
-(default, 'Jantar à Luz de Velas', '🍝 Restaurante / Café', 'Conhecer um restaurante especial para comemorar mais um capítulo do nosso amor.', 0, 1),
-(default, 'Praia ao Pôr do Sol', '🏖️ Praia / Natureza', 'Ver o sol se pôr no mar, caminhar na areia e guardar novas fotografias para o mural.', 0, 2);
+(1, 'Quem é a Giovana pelos meus olhos ♡', 'Falar sobre a Giovana é falar sobre a pessoa que deu um novo norte à minha vida. É aquela pessoa de quem eu sinto falta 24 horas por dia, e que, só por estar ao meu lado, consegue fazer qualquer dia ficar mil vezes melhor. Ela é o tipo de pessoa que consegue ser linda por fora, mas que é ainda mais extraordinária por dentro. O jeito que ela trata as pessoas, a forma como se importa com quem está ao seu redor e a pessoa incrível que ela é fariam qualquer um se apaixonar. Para mim, o melhor lugar do mundo sempre vai ser ao lado dela. Não importa se estamos aqui na pracinha, em algum lugar qualquer ou do outro lado do mundo. Se eu estiver com ela, já é o lugar certo. Que a gente continue colecionando momentos, risadas e histórias juntos. E, acima de tudo, que os drones nunca parem de brilhar!', 'Com todo o meu amor e admiração, sempre seu ♡', null, null);
 
 create view vw_post_completo as
 select post.id,
@@ -146,8 +102,6 @@ from post
 join usuario
 on post.fk_usuario = usuario.id;
 
-select * from vw_post_completo;
-
 create view vw_dashboard_kpis as
 select
     (select count(*) from post) as totalPosts,
@@ -158,8 +112,6 @@ select
     (select count(*) from lugar_casal) as totalLugares,
     (select count(*) from lugar_casal where visitado = 1) as lugaresVisitados;
 
-select * from vw_dashboard_kpis;
-
 create view vw_metricas_categoria as
 select vw_post_completo.categoria,
        count(*) as totalPosts,
@@ -167,5 +119,3 @@ select vw_post_completo.categoria,
        sum(vw_post_completo.totalComentarios) as totalComentarios
 from vw_post_completo
 group by vw_post_completo.categoria;
-
-select * from vw_metricas_categoria;

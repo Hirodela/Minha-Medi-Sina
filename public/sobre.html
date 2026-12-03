@@ -95,12 +95,10 @@
           </p>
         </div>
 
-        <!-- Para adicionar um novo detalhe, copie um <figure class="detalhe-card"> inteiro
-             e troque a foto (src), o título (h3) e o texto (p). -->
         <div class="detalhes-grade">
           <figure class="detalhe-card">
             <div class="detalhe-foto">
-              <img src="fotos\Captura de tela 2026-12-02 214622.png" alt="O abraço da Giovana" />
+              <img src="fotos/Captura de tela 2026-12-02 214622.png" alt="O abraço da Giovana" />
             </div>
             <figcaption>
               <h3>O Seu Abraço</h3>
@@ -110,7 +108,7 @@
 
           <figure class="detalhe-card">
             <div class="detalhe-foto">
-              <img src="fotos\Captura de tela 2026-12-02 221508.png" alt="O coração gigante da Giovana" />
+              <img src="fotos/Captura de tela 2026-12-02 221508.png" alt="O coração gigante da Giovana" />
             </div>
             <figcaption>
               <h3>Coração Gigante</h3>
@@ -120,7 +118,7 @@
 
           <figure class="detalhe-card">
             <div class="detalhe-foto">
-              <img src="fotos\Captura de tela 2026-12-02 213205.png" alt="O lado artístico da Giovana" />
+              <img src="fotos/Captura de tela 2026-12-02 213205.png" alt="O lado artístico da Giovana" />
             </div>
             <figcaption>
               <h3>Seu Lado Artístico</h3>
@@ -130,7 +128,7 @@
 
           <figure class="detalhe-card">
             <div class="detalhe-foto">
-              <img src="fotos\Captura de tela 2026-12-02 214007.png" alt="A dedicação da Giovana" />
+              <img src="fotos/Captura de tela 2026-12-02 214007.png" alt="A dedicação da Giovana" />
             </div>
             <figcaption>
               <h3>Sua Dedicação</h3>
@@ -140,7 +138,7 @@
 
           <figure class="detalhe-card">
             <div class="detalhe-foto">
-              <img src="fotos\Captura de tela 2026-12-02 215158.png" alt="A inteligência da Giovana" />
+              <img src="fotos/Captura de tela 2026-12-02 215158.png" alt="A inteligência da Giovana" />
             </div>
             <figcaption>
               <h3>Inteligência Fora da Curva</h3>
@@ -150,7 +148,7 @@
 
           <figure class="detalhe-card">
             <div class="detalhe-foto">
-              <img src="fotos\Captura de tela 2026-12-02 220801.png" alt="O jeito de amar da Giovana" />
+              <img src="fotos/Captura de tela 2026-12-02 220801.png" alt="O jeito de amar da Giovana" />
             </div>
             <figcaption>
               <h3>Seu Jeito de Amar</h3>
@@ -203,10 +201,10 @@
     <div class="player-musica" id="div_player">
       <button class="player-botao-tocar" id="botao_tocar" onclick="tocarOuPausar()" title="Tocar ou pausar nossa música">▶</button>
       <div class="player-info">
-        <span class="player-titulo" id="span_titulo_musica">🎶 Nossa Música ♡</span>
-        <span class="player-status" id="span_status_musica">Clique em 🎵 para escolher um .mp3</span>
+        <span class="player-titulo" id="span_titulo_musica"><img class="icone" src="img/icones/musica.svg" alt=""> Nossa Música ♡</span>
+        <span class="player-status" id="span_status_musica">Clique em <img class="icone" src="img/icones/nota-musical.svg" alt="nota musical"> para escolher um .mp3</span>
       </div>
-      <button class="player-botao-enviar" onclick="escolherMusica()" title="Escolher arquivo .mp3 do computador">🎵</button>
+      <button class="player-botao-enviar" onclick="escolherMusica()" title="Escolher arquivo .mp3 do computador"><img class="icone" src="img/icones/nota-musical.svg" alt="Escolher música"></button>
       <input type="file" id="input_musica" accept=".mp3,audio/*" onchange="enviarMusica()" hidden />
       <audio id="audio_musica" loop onplay="musicaTocando()" onpause="musicaPausada()" onerror="musicaComErro()"></audio>
     </div>

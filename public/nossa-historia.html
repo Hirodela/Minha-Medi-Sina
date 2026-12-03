@@ -211,7 +211,7 @@
       <section class="secao-lugares" id="section_lugares">
         <div class="texto-centralizado bloco-central-estreito margem-base-26">
           <p class="sobretitulo">Roteiro do nosso amor</p>
-          <h2>Lugares que Queremos Ir Juntos ✈️</h2>
+          <h2>Lugares que Queremos Ir Juntos <img class="icone" src="img/icones/aviao.svg" alt=""></h2>
           <p class="texto-suave margem-topo-8">
             Viagens, restaurantes, passeios e cantinhos especiais que queremos conhecer de mãos dadas.
           </p>
@@ -228,11 +228,11 @@
               <div class="campo">
                 <label for="select_tipo">Tipo de Passeio</label>
                 <select id="select_tipo">
-                  <option value="✈️ Viagem">✈️ Viagem</option>
-                  <option value="🍝 Restaurante / Café">🍝 Restaurante / Café</option>
-                  <option value="🌅 Passeio Romântico">🌅 Passeio Romântico</option>
-                  <option value="🏖️ Praia / Natureza">🏖️ Praia / Natureza</option>
-                  <option value="🎡 Experiência a Dois">🎡 Experiência a Dois</option>
+                  <option value="Viagem">Viagem</option>
+                  <option value="Restaurante / Café">Restaurante / Café</option>
+                  <option value="Passeio Romântico">Passeio Romântico</option>
+                  <option value="Praia / Natureza">Praia / Natureza</option>
+                  <option value="Experiência a Dois">Experiência a Dois</option>
                 </select>
               </div>
             </div>
@@ -272,10 +272,10 @@
     <div class="player-musica" id="div_player">
       <button class="player-botao-tocar" id="botao_tocar" onclick="tocarOuPausar()" title="Tocar ou pausar nossa música">▶</button>
       <div class="player-info">
-        <span class="player-titulo" id="span_titulo_musica">🎶 Nossa Música ♡</span>
-        <span class="player-status" id="span_status_musica">Clique em 🎵 para escolher um .mp3</span>
+        <span class="player-titulo" id="span_titulo_musica"><img class="icone" src="img/icones/musica.svg" alt=""> Nossa Música ♡</span>
+        <span class="player-status" id="span_status_musica">Clique em <img class="icone" src="img/icones/nota-musical.svg" alt="nota musical"> para escolher um .mp3</span>
       </div>
-      <button class="player-botao-enviar" onclick="escolherMusica()" title="Escolher arquivo .mp3 do computador">🎵</button>
+      <button class="player-botao-enviar" onclick="escolherMusica()" title="Escolher arquivo .mp3 do computador"><img class="icone" src="img/icones/nota-musical.svg" alt="Escolher música"></button>
       <input type="file" id="input_musica" accept=".mp3,audio/*" onchange="enviarMusica()" hidden />
       <audio id="audio_musica" loop onplay="musicaTocando()" onpause="musicaPausada()" onerror="musicaComErro()"></audio>
     </div>

@@ -94,10 +94,10 @@
     <div class="player-musica" id="div_player">
       <button class="player-botao-tocar" id="botao_tocar" onclick="tocarOuPausar()" title="Tocar ou pausar nossa música">▶</button>
       <div class="player-info">
-        <span class="player-titulo" id="span_titulo_musica">🎶 Nossa Música ♡</span>
-        <span class="player-status" id="span_status_musica">Clique em 🎵 para escolher um .mp3</span>
+        <span class="player-titulo" id="span_titulo_musica"><img class="icone" src="img/icones/musica.svg" alt=""> Nossa Música ♡</span>
+        <span class="player-status" id="span_status_musica">Clique em <img class="icone" src="img/icones/nota-musical.svg" alt="nota musical"> para escolher um .mp3</span>
       </div>
-      <button class="player-botao-enviar" onclick="escolherMusica()" title="Escolher arquivo .mp3 do computador">🎵</button>
+      <button class="player-botao-enviar" onclick="escolherMusica()" title="Escolher arquivo .mp3 do computador"><img class="icone" src="img/icones/nota-musical.svg" alt="Escolher música"></button>
       <input type="file" id="input_musica" accept=".mp3,audio/*" onchange="enviarMusica()" hidden />
       <audio id="audio_musica" loop onplay="musicaTocando()" onpause="musicaPausada()" onerror="musicaComErro()"></audio>
     </div>

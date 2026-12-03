@@ -276,7 +276,7 @@ function removerSonho(idSonho){
 }
 
 function soltarCoracoes(){
-    let emojis = ['💖', '💕', '♥', '💗', '✨'];
+    let icones = ['coracao.svg', 'coracao-claro.svg', 'coracao.svg', 'coracao-claro.svg', 'brilho.svg'];
 
     div_coracoes.innerHTML = ``;
 
@@ -284,12 +284,16 @@ function soltarCoracoes(){
         let posicao = Math.random() * 100;
         let atraso = Math.random() * 0.6;
 
-        div_coracoes.innerHTML += `<span class="coracao-particula" style="left: ${posicao}vw; animation-delay: ${atraso}s">${emojis[i % 5]}</span>`;
+        div_coracoes.innerHTML += `<img class="coracao-particula" src="img/icones/${icones[i % 5]}" alt="" style="left: ${posicao}vw; animation-delay: ${atraso}s">`;
     }
 
     setTimeout(function(){
         div_coracoes.innerHTML = ``;
     }, 3200);
+}
+
+function etiquetaTipoLugar(tipo){
+    return tipo.replace(/^[^\p{L}]+/u, '');
 }
 
 function carregarLugares(){
@@ -313,7 +317,7 @@ function carregarLugares(){
                             <div class="lugar-card visitado">
                                 <div>
                                     <div class="lugar-card-topo">
-                                        <span class="etiqueta">${lugares[i].tipo}</span>
+                                        <span class="etiqueta">${etiquetaTipoLugar(lugares[i].tipo)}</span>
                                         ${botaoRemover}
                                     </div>
                                     <h3>${lugares[i].nome}</h3>
@@ -331,7 +335,7 @@ function carregarLugares(){
                             <div class="lugar-card">
                                 <div>
                                     <div class="lugar-card-topo">
-                                        <span class="etiqueta">${lugares[i].tipo}</span>
+                                        <span class="etiqueta">${etiquetaTipoLugar(lugares[i].tipo)}</span>
                                         ${botaoRemover}
                                     </div>
                                     <h3>${lugares[i].nome}</h3>

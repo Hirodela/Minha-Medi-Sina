@@ -140,14 +140,14 @@ function mostrarGraficos(metricas){
             labels: nomes,
             datasets: [
                 {
-                    label: 'Curtidas ❤️',
+                    label: 'Curtidas',
                     data: curtidas,
                     backgroundColor: '#b8466f',
                     borderRadius: 8,
                     maxBarThickness: 34
                 },
                 {
-                    label: 'Comentários 💬',
+                    label: 'Comentários',
                     data: comentarios,
                     backgroundColor: '#f0b8c8',
                     borderRadius: 8,

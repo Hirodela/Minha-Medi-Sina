@@ -49,10 +49,10 @@ function mostrarListaPosts(posts, comBotoes){
                     <div class="barra-social">
                         <div class="botoes-sociais">
                             <button class="${classeCurtir}" id="botao_curtir_${post.id}" onclick="curtir(${post.id})" title="Curtir">
-                                <span class="icone-curtir">❤️</span> <span id="span_curtidas_${post.id}">${post.totalCurtidas}</span>
+                                <span class="icone-curtir"><img class="icone" src="img/icones/coracao.svg" alt="Curtir"></span> <span id="span_curtidas_${post.id}">${post.totalCurtidas}</span>
                             </button>
                             <button class="botao-comentarios" onclick="window.location = 'lembranca.html?id=${post.id}'" title="Ver comentários">
-                                💬 <span>${post.totalComentarios}</span>
+                                <img class="icone" src="img/icones/comentario.svg" alt="Comentários"> <span>${post.totalComentarios}</span>
                             </button>
                         </div>
                         <a href="lembranca.html?id=${post.id}">Ler mais →</a>

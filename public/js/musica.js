@@ -4,7 +4,7 @@ function definirMusica(endereco, nome){
     temMusica = true;
     audio_musica.src = endereco;
 
-    span_titulo_musica.innerHTML = `🎶 ${nome}`;
+    span_titulo_musica.innerHTML = `<img class="icone" src="img/icones/musica.svg" alt=""> ${nome}`;
     span_status_musica.innerHTML = `Clique para tocar ♡`;
 }
 
@@ -29,7 +29,7 @@ function carregarMusica(){
 
 function tocarOuPausar(){
     if(temMusica == false){
-        span_status_musica.innerHTML = `Clique em 🎵 para escolher um .mp3`;
+        span_status_musica.innerHTML = `Clique em <img class="icone" src="img/icones/nota-musical.svg" alt="nota musical"> para escolher um .mp3`;
     }
     else if(audio_musica.paused == true){
         audio_musica.play();
@@ -53,8 +53,8 @@ function musicaPausada(){
 
 function musicaComErro(){
     temMusica = false;
-    span_titulo_musica.innerHTML = `🎶 Nossa Música ♡`;
-    span_status_musica.innerHTML = `Arquivo não encontrado: clique em 🎵`;
+    span_titulo_musica.innerHTML = `<img class="icone" src="img/icones/musica.svg" alt=""> Nossa Música ♡`;
+    span_status_musica.innerHTML = `Arquivo não encontrado: clique em <img class="icone" src="img/icones/nota-musical.svg" alt="nota musical">`;
 }
 
 function escolherMusica(){
