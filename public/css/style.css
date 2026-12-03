@@ -590,19 +590,15 @@ header.cabecalho-site nav a.ativo {
 
 .rodape {
   position: relative;
-  margin-top: 72px;
-  padding: 22px 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #fff5f8 100%);
+  margin-top: 48px;
+  padding: 14px 0;
+  background: transparent;
   border-top: 1px solid var(--borda);
-  box-shadow: 0 -10px 28px -20px rgba(123, 41, 72, 0.12);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--texto-suave);
 }
 
-.rodape::before {
-  top: -1px;
-  opacity: 0.65;
-}
+.rodape::before { display: none; }
 
 .rodape .conteudo-pagina {
   display: grid;
@@ -617,47 +613,26 @@ header.cabecalho-site nav a.ativo {
 
 .rodape-links {
   list-style: none;
-  padding: 6px;
-  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  background: var(--creme);
-  border: 1px solid var(--borda);
-  border-radius: 99px;
-  box-shadow: inset 0 1px 2px rgba(123, 41, 72, 0.04);
+  gap: 2px;
 }
 
 .rodape-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 18px;
-  border-radius: 99px;
-  font: 500 13.5px/1.2 "Poppins", sans-serif;
-  color: var(--texto);
-  white-space: nowrap;
-  transition:
-    color 0.22s ease,
-    background-color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
+  font: 400 12px/1.5 "Poppins", sans-serif;
+  color: var(--texto-suave);
+  transition: color 0.2s ease;
 }
 
-.rodape-links a:hover {
-  color: var(--vinho);
-  background: rgba(255, 255, 255, 0.75);
-}
-
+.rodape-links a:hover,
 .rodape-links a.ativo {
-  background: var(--branco);
   color: var(--vinho);
-  font-weight: 600;
-  box-shadow: 0 2px 10px rgba(123, 41, 72, 0.1);
 }
 
-.rodape-navegacao {
-  display: flex;
-  align-items: center;
-}
+.rodape-navegacao { display: flex; justify-content: center; }
 
 .campo { margin-bottom: 20px; }
 
@@ -1438,6 +1413,63 @@ main > .indicadores,
 
 .qualidade-card:hover .qualidade-icone { transform: scale(1.12) rotate(-8deg); }
 
+/* ===== Pequenos detalhes (cards com foto estilo polaroid) ===== */
+.detalhes-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 36px 0;
+}
+
+@media (max-width: 900px) {
+  .detalhes-grade { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .detalhes-grade { grid-template-columns: 1fr; }
+}
+
+.detalhe-card {
+  margin: 0;
+  padding: 1px 14px 22px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: var(--sombra-media);
+}
+
+.detalhe-foto {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--gradiente-suave);
+}
+
+.detalhe-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detalhe-card figcaption {
+  padding: 18px 8px 0;
+  text-align: center;
+}
+
+.detalhe-card h3 {
+  font: 700 26px/1.2 "Dancing Script", cursive;
+  color: var(--vinho);
+  margin: 0 0 8px;
+}
+
+.detalhe-card p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 .graficos-grade {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1528,7 +1560,6 @@ main > .indicadores,
   object-fit: cover;
   border-radius: var(--raio-grande);
   margin: 22px 0;
-  border: 10px solid #ffffff;
   box-shadow: var(--sombra-grande);
 }
 
