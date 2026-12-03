@@ -480,38 +480,57 @@ header.cabecalho-site nav a.ativo {
 
 .convite-mural {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 56px;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
   align-items: center;
   padding: 56px 0;
 }
 
+.convite-mural-texto h2 {
+  font-size: clamp(29px, 4vw, 46px);
+  line-height: 1.15;
+}
+
 .convite-mural-texto > p:not(.sobretitulo) {
-  margin: 16px 0 20px;
-  font-size: 15.5px;
-  max-width: 50ch;
+  margin: 18px 0 24px;
+  font-size: clamp(15.5px, 1.35vw, 17.5px);
+  line-height: 1.7;
+  max-width: 46ch;
 }
 
 .convite-mural-itens {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 0;
-  margin: 0 0 28px;
+  gap: 10px;
+  margin: 0 0 36px;
   padding: 0;
   list-style: none;
 }
 
 .convite-mural-itens li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--branco);
+  border: 1.5px solid var(--borda);
+  box-shadow: var(--sombra-pequena);
   color: var(--vinho);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
-.convite-mural-itens li + li::before {
+.convite-mural-itens li::before {
   content: "♡";
-  margin: 0 12px;
   color: var(--rosa-forte);
   font-weight: 400;
+}
+
+.convite-mural-texto .botao {
+  min-height: 54px;
+  padding: 12px 30px;
+  font-size: 16px;
 }
 
 .convite-mural-fotos {
@@ -521,28 +540,19 @@ header.cabecalho-site nav a.ativo {
   padding: 16px 0;
 }
 
-.foto-mural {
-  position: relative;
-  flex: 0 0 38%;
-  margin: 0 -4%;
-  padding: 11px 11px 2px;
-  background: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: 6px;
-  box-shadow: 0 22px 44px -14px rgba(59, 14, 33, 0.55);
-}
-
-.foto-mural img {
-  display: block;
+/* Vitrine do feed: um post igual aos do feed */
+.post-vitrine {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 3px;
+  max-width: 480px;
+  padding-bottom: 22px;
+  pointer-events: none; /* só visual: sem hover nem cliques */
 }
 
-.foto-mural:nth-child(1) { transform: rotate(-8deg) translateY(10px); }
-.foto-mural:nth-child(2) { transform: rotate(2deg) translateY(-12px); z-index: 2; }
-.foto-mural:nth-child(3) { transform: rotate(9deg) translateY(12px); }
+.post-vitrine .post-foto { height: 300px; }
+
+@media (max-width: 900px) {
+  .convite-mural { grid-template-columns: 1fr; }
+}
 
 .card,
 .caixa,
