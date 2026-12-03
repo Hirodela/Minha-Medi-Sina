@@ -1,4 +1,5 @@
-let ambiente_processo = 'desenvolvimento';
+// let ambiente_processo = 'desenvolvimento';
+let ambiente_processo = 'producao';
 
 let caminho_env = ambiente_processo === 'producao' ? '.env' : '.env.dev';
 
